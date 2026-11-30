@@ -21,7 +21,7 @@ We have been working a bit on discussing restructures for how we deal with
 hotfix and patch releases in the future.  There is a plan going forward,
 but we will field test it before saying much more.
 
-Here are the full patch notes:
+Here are the full patch notes for the initial release:
 
 o system: add user API key descriptions
 o system: throw read-only for clear log action
@@ -80,8 +80,6 @@ o plugins: os-caddy 2.2.4[3]
 o plugins: os-ddclient 1.34[4]
 o plugins: os-firewall-legacy 1.2[5]
 o plugins: os-intrusion-detection-content-et-open 1.0.3 switch to suricata-8.0 ruleset and add new ET categories (contributed by juergen2025sys)
-o plugins: os-zabbix-agent 1.20[6]
-o plugins: os-zabbix-proxy 1.18[7]
 o src: tzdata: import tzdata 2026f[8]
 o src: vfs: avoid integer overflow when faulting[9]
 o src: openssl: update to 3.5.9[10]
@@ -115,6 +113,26 @@ o ports: php 8.5.13[37]
 o ports: py-duckdb 2.0.0[38]
 o ports: vectorscan 5.4.14[39]
 
+In the spirit of trying something new: please welcome community patch
+releases!  They are still under gradual refinement, but will help deal with
+what some people call patch anxiety and fatigue as we can scope these patches
+much better than full releases.  More on this another time.
+
+Here are the full patch notes for patch release 1:
+
+o system: refuse backup provider changes to read-only users (contributed by Greelan)
+o interfaces: fix device status colors in the assignments dropdown (contributed by Konstantinos Spartalis)
+o firmware: fetch the product feed without the firmware lock (contributed by Greelan)
+o firmware: opnsense-update: improved kernel install, mirror mode behaviour, new -Y and modified -a options
+o firmware: opnsense-revert: rewritten for -x support and to always use pkg-add
+o firmware: opnsense-fetch: rewritten child handling to avoid script races
+o intrusion detection: refuse dropping alert logs to read-only users (contributed by Gennaro Cimmino)
+o ipsec: allow spaces in split DNS name attribute "x_28675"
+o backend: opnsense-version: add -X mode to get the community ABI
+o mvc: return 405 on wrong method and scrub unused messages
+o plugins: os-zabbix-agent 1.20[38]
+o plugins: os-zabbix-proxy 1.18[39]
+
 
 Stay safe,
 Your OPNsense team
@@ -125,37 +143,37 @@ Your OPNsense team
 [3] PLUGINS:26.7/www/caddy
 [4] PLUGINS:26.7/dns/ddclient
 [5] PLUGINS:26.7/net/firewall-legacy
-[6] PLUGINS:26.7/net-mgmt/zabbix-agent
-[7] PLUGINS:26.7/net-mgmt/zabbix-proxy
-[8] FREEBSD-EN:26:29.tzdata
-[9] FREEBSD-EN:26:30.vfs
-[10] FREEBSD-EN:26:31.openssl
-[11] FREEBSD-EN:26:32.zfs
-[12] FREEBSD-SA:26:74.ktls
-[13] FREEBSD-SA:26:75.linux
-[14] FREEBSD-SA:26:76.ocs_fc
-[15] FREEBSD-SA:26:77.netlink
-[16] FREEBSD-SA:26:78.gssd
-[17] FREEBSD-SA:26:79.nfs
-[18] FREEBSD-SA:26:80.vfs
-[19] FREEBSD-SA:26:81.vfs
-[20] FREEBSD-SA:26:82.ipsec
-[21] FREEBSD-SA:26:83.unix
-[22] FREEBSD-SA:26:84.vmm
-[23] FREEBSD-SA:26:85.kqueue
-[24] FREEBSD-SA:26:86.freebsd32
-[25] FREEBSD-SA:26:87.socket
-[26] FREEBSD-SA:26:88.sound
-[27] FREEBSD-SA:26:89.bsnmp
-[28] FREEBSD-SA:26:90.vm
-[29] FREEBSD-SA:26:91.fdescfs
-[30] FREEBSD-SA:26:92.vfs
-[31] FREEBSD-SA:26:93.tcp
-[32] FREEBSD-SA:26:94.tmpfs
-[33] NSS:1.134
-[34] KEA:3.0.5
-[35] MONIT:6.1.0
-[36] NSS:1.133
-[37] PHP8:8.5.13
-[38] DUCKDB:2.0.0
-[39] VECTORSCAN:5.4.14
+[6] FREEBSD-EN:26:29.tzdata
+[7] FREEBSD-EN:26:30.vfs
+[8] FREEBSD-EN:26:31.openssl
+[9] FREEBSD-EN:26:32.zfs
+[10] FREEBSD-SA:26:74.ktls
+[11] FREEBSD-SA:26:75.linux
+[12] FREEBSD-SA:26:76.ocs_fc
+[13] FREEBSD-SA:26:77.netlink
+[14] FREEBSD-SA:26:78.gssd
+[15] FREEBSD-SA:26:79.nfs
+[16] FREEBSD-SA:26:80.vfs
+[17] FREEBSD-SA:26:81.vfs
+[18] FREEBSD-SA:26:82.ipsec
+[19] FREEBSD-SA:26:83.unix
+[20] FREEBSD-SA:26:84.vmm
+[21] FREEBSD-SA:26:85.kqueue
+[22] FREEBSD-SA:26:86.freebsd32
+[23] FREEBSD-SA:26:87.socket
+[24] FREEBSD-SA:26:88.sound
+[25] FREEBSD-SA:26:89.bsnmp
+[26] FREEBSD-SA:26:90.vm
+[27] FREEBSD-SA:26:91.fdescfs
+[28] FREEBSD-SA:26:92.vfs
+[29] FREEBSD-SA:26:93.tcp
+[30] FREEBSD-SA:26:94.tmpfs
+[31] NSS:1.134
+[32] KEA:3.0.5
+[33] MONIT:6.1.0
+[34] NSS:1.133
+[35] PHP8:8.5.13
+[36] DUCKDB:2.0.0
+[37] VECTORSCAN:5.4.14
+[38] PLUGINS:26.7/net-mgmt/zabbix-agent
+[39] PLUGINS:26.7/net-mgmt/zabbix-proxy
