@@ -133,6 +133,19 @@ o mvc: return 405 on wrong method and scrub unused messages
 o plugins: os-zabbix-agent 1.20[38]
 o plugins: os-zabbix-proxy 1.18[39]
 
+Two patch releases in a week...  This is a rapid-response test for OpenSSL
+and OpenVPN updates and it also includes a fix for the Dnsmasq CVE.  Let
+us know if you like this or maybe two relases per week is a bit much
+all things considered?  We would love to hear from you!
+
+Here are the full patch notes for patch release 2:
+
+o wireguard: move configuration into background for boot
+o plugins: os-wol now anchors model mount to /wol to avoid XPath collision (contributed by Alan Flambard)
+o ports: dnsmasq fix for CVE-2026-93009
+o ports: openssl 3.5.10[40]
+o ports: openvpn 2.7.10[41]
+
 
 Stay safe,
 Your OPNsense team
@@ -177,3 +190,5 @@ Your OPNsense team
 [37] VECTORSCAN:5.4.14
 [38] PLUGINS:26.7/net-mgmt/zabbix-agent
 [39] PLUGINS:26.7/net-mgmt/zabbix-proxy
+[40] OPENSSL35:3.5.10
+[41] OPENVPN:2.7.10
