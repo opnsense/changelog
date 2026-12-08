@@ -1,0 +1,143 @@
+@ December 08, 2026
+
+Hello again,
+
+Short time no see!  This update fixes a couple of FreeBSD kernel issues
+recently reported and brings in many community contributions and changes
+tested with users.  Two core security issues are attached as well.  Last
+but not least, the LDAP cleanup sync cron job from the business edition
+has been open sourced with this release.
+
+And thanks a lot for the amount of feedback on the patch releases last week.
+We have been a bit surprised by the open arms messages so we will factor
+that into future patch releases.  That being said we want to make sure
+that these are strictly necessary, which may warrant further release
+engineering tweaks.  The good thing is we can figure this out together.
+
+Note that build-related dependencies formerly provided by the packages set
+may have moved to the auxiliary packages set which can be enabled in the
+firmware settings.  This allows us to cache all build artefacts for even
+faster patch release building.  ;)
+
+Here are the full patch notes for the initial release:
+
+o system: make lockout handler more strict when matching login success[1]
+o system: add "configctl auth ldap cleanup" to community
+o system: check every item of a bulk delete (contributed by Stephen Cox)
+o system: extend checkAndThrowValueInUse() to support multiple entries and direct assignments and implement for certificate authorities
+o system: round swap dashboard widget values to integer MB (contributed by Konstantinos Spartalis)
+o system: show the current DNS override setting in wizard (contributed by Pablo1)
+o reporting: sort the top talkers by their current rate (contributed by Stephen Cox)
+o interfaces: remove eval and hash interface names for variable use in ifctl (reported by squirt1e, outis, atum of MiniMax Cyber)
+o interfaces: add prefix to ifctl for blackhole route in 6rd and 6to4
+o interfaces: remove "up" flag from unconditional IPv4 actions
+o interfaces: check every item of a bulk delete (contributed by Stephen Cox)
+o interfaces: ignore a posted clone name (contributed by Stephen Cox)
+o interfaces: recreate a leftover DCO interface before start (contributed by Patrick Monfette)
+o interfaces: preserve previous interface configuration before reset for console address change (contributed by sunfkkc)
+o firewall: cleanse filter field from URL in live log[2]
+o firewall: fix state kill race during monitor alert
+o firewall: leave the legacy NAT port forward created/updated stamps out of the rule export (contributed by Stephen Cox)
+o firewall: check every item of a bulk delete (contributed by Stephen Cox)
+o firewall: use a scoped setter for GeoIP settings
+o firewall: add source-track rule to max-src-states to ensure max states are tracked per rule
+o firewall: validate reply-to/route-to without a direction
+o firewall: move legacy rules ACL to plugin
+o captive portal: fix template upload that is not a zip and template in use (contributed by Stephen Cox)
+o dnsmasq: fix IsLegacyXML setter name
+o firmware: calculate size from downgrade and reinstall packages too
+o firmware: do revision/patch and .0 version strips where they matter
+o firmware: show fingerprint instead of commit hash[3]
+o firmware: subscription key return moves to -Y
+o firmware: consistency improvement in rquery use in check.sh
+o firmware: use new update_candidate() in reboot.sh
+o firmware: move forum hostname to config.sh
+o intrusion detection: restore the PCAP promiscuous setting (contributed by Gennaro Cimmino)
+o intrusion detection: drop ET Open categories merged by ET (contributed by Gennaro Cimmino)
+o intrusion detection: warn about whole address families in home networks help (contributed by Gennaro Cimmino)
+o intrusion detection: search alerts by tokens instead of patterns ((contributed by Gennaro Cimmino)
+o intrusion detection: limit divert listeners to 16 (contributed by Gennaro Cimmino)
+o intrusion detection: list rotated alert logs in rotation order (contributed by Gennaro Cimmino)
+o intrusion detection: add a timeout to rule downloads (contributed by Gennaro Cimmino)
+o intrusion detection: optional eve QUIC logging (contributed by SkippySteve)
+o intrusion detection: flush out rule-updater.config with permission 600
+o intrusion detection: catch errors during rules download
+o intrusion detection: ignore pkill exit status to prevent spurious UI errors
+o intrusion detection: rule enabled state as posted and descending rule sort (contributed by Stephen Cox)
+o ipsec: only list SAD entries with an SPI (contributed by Stephen Cox)
+o kea: add BOOTP boot settings for DHCPv4 subnets and reservations
+o kea: include the system domain into option data auto-collect
+o kea: group auto-collected DHCP options under their own header "common"
+o kea: change auto-collection default to off for newly created subnets
+o kea: enable string encoding for DHCP option 252
+o kea: preselect the subnet when converting a dynamic lease to a reservation
+o kea: offer one "Add Reservation" button per lease identifier
+o kea: add one-shot migration for aligned domain registration in 26.7.10
+o monit: fix GID test conditions and custom service path (contributed by Stephen Cox)
+o monit: allow skipping service checks during a cron window (contributed by Milan Davídek)
+o openvpn: ask for both keepalive values before comparing them (contributed by Stephen Cox)
+o openvpn: let a read-only user download client exports when the presets are unchanged (contributed by Stephen Cox)
+o unbound: allow multiple domain input in blocklist tester tool
+o unbound: separate provider selection in safesearch (contributed by Konstantinos Spartalis)
+o unbound: add NetAPI compromised domains in place of the removed ThreatFox IOC (contributed by Slava Olesik)
+o wireguard: drop every deleted peer from its instances (contributed by Stephen Cox)
+o wireguard: always generate a static PSK when generating new peers
+o backend: opnsense-version: support custom separator option -S and refactor
+o backend: extend template +TARGETS with chmod support
+o backend: repair template unittests
+o backend: safeguard lock files in /tmp a bit further
+o mvc: HostnameField: fix AsList validation
+o ui: update flag-icos library
+o plugins: os-caddy 2.2.5[4]
+o plugins: os-wol 2.6 now uses hostwatch dump_full for dual-stack online status in widget (contributed by Alan Flambard)
+o src: tcp: FIN retransmit loop in the TCP BBR stack[5]
+o src: bsnmp: unauthenticated remote denial of service[6]
+o src: linux: memory corruption of set-ID Linux programs[7]
+o src: unix: use-after-free via MSG_PEEK on datagram sockets[8]
+o src: kern: use-after-free when changing limits of another process[9]
+o src: socket: privilege escalation via race on TCP sockets[10]
+o src: ptrace: use-after-free via PT_SC_REMOTE[11]
+o src: proc: use-after-free via process generation counter wraparound[12]
+o src: nd6: provide nd6_ifhlim() and use it for safe chlim member access
+o src: netinet6: check for detached interface in ip6_output()
+o src: route: protect against unattached if_afdata
+o src: cryptodev: zero key material before freeing it
+o src: routing: fix nhop double free in rib_copy_route()
+o src: rtnetlink: use default weight for unset weights in NHA_GROUP
+o src: route/fib_algo: Fix nexthop reference leak on FLM_BATCH
+o src: dummynet: validate object length before fixed-size copies in do_config()
+o src: ipfw: fix off-by-one in the IP_FW_XADD rule count check
+o src: ipfw_nat: fix the buffer length check in IP_FW_NAT44_XGETLOG
+o src: ipfw: print the log, not the config, for "nat <name> show log"
+o src: pf: fix sctp normalisation cleanup
+o ports: expat 2.11.0[13]
+o ports: hostwatch 1.0.15
+o ports: nss 3.134[14]
+o ports: phalcon 5.24.2[15]
+o ports: strongswan 6.2.0[16]
+o ports: suricata now sets divert sockets receive buffer size to 512kb
+o ports: syslog-ng 4.13.0[17]
+o ports: zstd 1.6.0
+
+
+Stay safe,
+Your OPNsense team
+
+--
+[1] GHSA:GHSA-962w-pxc8-rhr4
+[2] GHSA:GHSA-jc2q-xwmc-r3wh
+[3] CORE:commit/8daa3714c
+[4] PLUGINS:26.7/www/caddy
+[5] FREEBSD-EN:26:33.tcp
+[6] FREEBSD-SA:26:98.bsnmp
+[7] FREEBSD-SA:26:99.linux
+[8] FREEBSD-SA:26:100.unix
+[9] FREEBSD-SA:26:101.setrlimit
+[10] FREEBSD-SA:26:102.socket
+[11] FREEBSD-SA:26:103.ptrace
+[12] FREEBSD-SA:26:104.proc
+[13] EXPAT:2.11.0
+[14] NSS:3.134
+[15] PHALCON:5.24.2
+[16] STRONGSWAN:6.0.2
+[17] SYSLOG-NG:4.13.0
