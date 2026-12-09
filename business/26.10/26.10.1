@@ -1,0 +1,255 @@
+@ December 10, 2026
+
+This business release is based on the OPNsense 26.7.10 community version
+with additional reliability improvements.
+
+Here are the full patch notes for the initial release:
+
+o system: make lockout handler more strict when matching login success[1]
+o system: refactor route deletion and use priv-sep in general settings page
+o system: fix deprecation warnings in XMLRPC library
+o system: no longer mark "strict security" as experimental and note that a reboot is recommended when changing the setting
+o system: write /etc/os-release (partially contributed by Alok K. Dhir)
+o system: allow a single dynamic interface gateway to work for both IPv4 and IPv6
+o system: clear snapshot note on next edit (contributed by Konstantinos Spartalis)
+o system: fix untrusted directory support in certctl.py
+o system: fix OCSP URI on certificate generation
+o system: translate $savemsg before passing it on password page
+o system: fix gettext(), sprintf() order in static pages (contributed by IvanTheGeek)
+o system: trap errors in remote_backup.php similar to how diag_backup.php handles them
+o system: add input constraints to tunable names and values
+o system: append remote address to the log during authentication if known
+o system: adjust snapshot note file permissions for priv-sep
+o system: revert "allow a single dynamic interface gateway to work for both IPv4 and IPv6"
+o system: fix regression of false private key requirement for certificate/CA import
+o system: dashboard: refactor widget system and introduce cloneable widget types
+o system: suppress local logging by default and add it as an option for remotes
+o system: add validation error for attempted user scope change
+o system: add "authority" option to ACLs to explain the effective control over the system for each privilege given
+o system: add dropdown field type for backup providers (contributed by Greelan)
+o system: invalidate sysctl cache on apply
+o system: fix automation user scope set since validation was tightened
+o system: add user API key descriptions
+o system: separate dashboard widget init from slower start routine
+o system: drop gateway threshold constraints that never ran (contributed by Stephen Cox)
+o system: show the stored history range in the log viewer (contributed by Greelan)
+o system: name the setting in backup provider validation messages (contributed by Greelan)
+o system: fix Norwegian/Vietnamese not being translated
+o system: fix argument reversal in str_starts_with() in getLandingPage()
+o system: refuse backup provider changes to read-only users (contributed by Greelan)
+o reporting: sort the top talkers by their current rate (contributed by Stephen Cox)
+o reporting: require positive integer values in insight queries
+o reporting: health: improve graph metadata, formatting and widget support
+o reporting: netflow: modify netgraph NAT accounting to prevent duplicate flow records
+o interfaces: ignore a posted wireless clone name (contributed by Stephen Cox)
+o interfaces: remove eval and hash interface names for variable use in ifctl (reported by squirt1e, outis, atum of MiniMax Cyber)
+o interfaces: priv-sep script for interface apply the legacy way
+o interfaces: stricter input for several wireless options (reported by Abraxas Labs)
+o interfaces: pass interfaces correctly to IPsec, Unbound during reconfiguration
+o interfaces: use default icon color for disabled interfaces
+o interfaces: hostwatch: split off automatic discovery entries from neighbor menu under its canonical service name
+o interfaces: hostwatch: look up hostnames via reverse DNS API
+o interfaces: revisit PPP config access
+o interfaces: move "devices" array out of $ifcfg for reset
+o interfaces: introduce interfaces_device_wait() for PPP reuse
+o interfaces: backend call for interfaces_ppps_configure()
+o interfaces: add return values to PPP configuration
+o interfaces: update MAC vendor mappings
+o interfaces: remove newwanip even from DHCP alias handling
+o interfaces: flatten the successful TIMEOUT branch of DHCP
+o interfaces: introduce DAD sleep for 6to4 and 6RD trackers
+o interfaces: remove the PPP uptime option
+o interfaces: defer PPP to after rc.bootup completes
+o interfaces: do not throw an error on getting stats for interfaces
+o interfaces: use interfaces_merge_pending() in newwanip events when interface settings are being applied
+o interfaces: fix device status colors in the assignments dropdown (contributed by Konstantinos Spartalis)
+o firewall: add source-track rule to max-src-states to ensure max states are tracked per rule
+o firewall: cleanse filter field from URL in live log[2]
+o firewall: fix state kill race during monitor alert
+o firewall: leave the legacy NAT port forward created/updated stamps out of the rule export (contributed by Stephen Cox)
+o firewall: use a scoped setter for GeoIP settings
+o firewall: validate reply-to/route-to without a direction
+o firewall: limit individual filters in live log search to a maximum of 255 characters
+o firewall: prefer aliases over well-known port names and additional port-related cleanups
+o firewall: support moving multiple rules in selection order
+o firewall: increment the sequence when cloning a rule
+o firewall: add batched log commands to multi enable/disable logging for rules
+o firewall: decorate paginated rules only
+o firewall: avoid loading the rule model twice while the initial grid request is in progress
+o firewall: be more selective which searches get decorated as well
+o firewall: only getPriority() once and reuse it
+o firewall: fix query performance regression due to introduction of automatic rules display
+o firewall: fix performance regression in aliases
+o firewall: source NAT: use getWellKnown() and properly validate port ranges
+o firewall: prepare new style scrub support in rules parser
+o firewall: use row API to handle global collapse/expand state for rules
+o firewall: remove unused getAntiLockout() function
+o firewall: properly skip malformed filter log entries and disable suppress for the log write
+o firewall: fix alias edit links and scope it down to valid UUIDs only
+o firewall: fix multiple issues in GIF, GRE, Bridge, LAGG and PPP (contributed by Stephen Cox)
+o firewall: fix resolving source NAT target network (contributed by Steve Kerrison)
+o firewall: replace firewall_rule_lookup.php with ruleLookupAction()
+o firewall: fix multiple issues in aliases, groups and sessions (contributed by Stephen Cox)
+o firewall: do not count the template rule of an empty list for DNatSequenceField (contributed by Stephen Cox)
+o captive portal: account for Idle-Timeout in Access-Accept
+o captive portal: add configurable CORS policy per zone
+o captive portal: make zone ID a text field and constrain it to be unique
+o dnsmasq: fix IsLegacyXML setter name
+o firmware: fetch the product feed without the firmware lock (contributed by Greelan)
+o firmware: opnsense-update: improved kernel install, mirror mode behaviour, new -Y and modified -a options
+o firmware: opnsense-revert: rewritten for -x support and to always use pkg-add
+o firmware: opnsense-fetch: rewritten child handling to avoid script races
+o firmware: consistency improvement in rquery use in check.sh
+o firmware: move forum hostname to config.sh
+o intrusion detection: ignore pkill exit status to prevent spurious UI errors
+o intrusion detection: limit divert listeners to 16 (contributed by Gennaro Cimmino)
+o intrusion detection: use Suricata-optimized ruleset for URLhaus (contributed by 0nnyx)
+o intrusion detection: support Suricata datasets in rule metadata
+o intrusion detection: allow % in policy descriptions (contributed by Gennaro Cimmino)
+o intrusion detection: also catch urllib3 exceptions in rule downloader
+o intrusion detection: prevent negative values in priority field
+o intrusion detection: pattern matcher "hs" is now provided by drop-in replacement Vectorscan (contributed by MajorP93)
+o intrusion detection: refuse dropping alert logs to read-only users (contributed by Gennaro Cimmino)
+o ipsec: only list SAD entries with an SPI (contributed by Stephen Cox)
+o ipsec: deprecate IKEv1 visibly (contributed by Konstantinos Spartalis)
+o ipsec: add charon retry_initiate_interval to advanced settings (contributed by claudioguareschi)
+o ipsec: check pre-shared key uniqueness when only the remote identifier changes (contributed by Stephen Cox)
+o ipsec: allow spaces in split DNS name attribute "x_28675"
+o kea: add BOOTP boot settings for DHCPv4 subnets and reservations
+o kea: enable string encoding for DHCP option 252
+o kea: add simple shared_networks option to subnets
+o kea: waste less prefix space when calculating IA_NA and IA_PD
+o kea: align domain registration of static reservations with ddns_qualifying_suffix instead of overloading DHCP options
+o monit: fetch status through configd for strict security mode
+o monit: update polltime mask to include slash character (contributed by electronicm)
+o monit: allow DHCP interfaces in service settings (contributed by Konstantinos Spartalis)
+o monit: fix 6.1 incompatibilities and substitute deprecations (contributed by Konstantinos Spartalis)
+o radvd: add optional lifetime setting for PREF64 (contributed by BPplays)
+o unbound: CSV import for overrides and aliases
+o unbound: remove support for deprecated blocklistproject entries (contributed by Konstantinos Spartalis)
+o unbound: fix a misinterpretation of IPv6 addresses in blocklist handling (contributed by Stephen Cox)
+o openvpn: ask for both keepalive values before comparing them (contributed by Stephen Cox)
+o openvpn: let a read-only user download client exports when the presets are unchanged (contributed by Stephen Cox)
+o wireguard: drop every deleted peer from its instances (contributed by Stephen Cox)
+o wireguard: add $enabled flag for support for toggleClientAction()
+o wireguard: fix restart action without instance parameter (contributed by Konstantinos Spartalis)
+o wireguard: move configuration into background for boot
+o backend: fix simulate_mode in configd
+o backend: support indefinite TTL in configd
+o backend: make all long TTLs indefinite
+o backend: introduce legacy_firewall_model() and legacy_firewall_settings() helpers
+o backend: opnsense-version: add -X mode to get the community ABI
+o lang: translation updates for multiple languages
+o lang: added Vietnamese as a new language, which was actually shipped in 26.7.9 but did not yet work
+o mvc: HostnameField: fix AsList validation
+o mvc: avoid empty recordset searches
+o mvc: ContainerField: exclude volatile fields in isFieldChanged()
+o mvc: ModelRelationField: safeguard mdlStructure in case setModel() was not executed
+o mvc: ApiControllerBase: introduce basic locking in configd stream handle
+o mvc: OptionField: optimize option caching
+o mvc: return 405 on wrong method and scrub unused messages
+o shell: improve error handling of the restore backup functionality (contributed by Alok K. Dhir)
+o shell: opnsense-version: add package tree hash support
+o tests: add a test case for getNodeCotent()
+o ui: prefix edit/new/copy dialog with associated icon
+o ui: delegate bootgrid cell handlers
+o ui: add a clear button to the bootgrid search field (contributed by Alok K. Dhir)
+o ui: update flag-icons library
+o plugins: os-OPNBEcore 1.11
+o plugins: os-acme-client 4.18[3]
+o plugins: os-caddy 2.2.4[4]
+o plugins: os-ddclient 1.34[5]
+o plugins: os-firewall-legacy 1.2[6]
+o plugins: os-freeradius 1.10.3[7]
+o plugins: os-intrusion-detection-content-et-open 1.0.3 switch to suricata-8.0 ruleset and add new ET categories (contributed by juergen2025sys)
+o plugins: os-netflector 1.0 (contributed by Sergii Bogomolov)
+o plugins: os-squid 1.5[8]
+o plugins: os-upnp 1.10[9]
+o plugins: os-wol now anchors model mount to /wol to avoid XPath collision (contributed by Alan Flambard)
+o plugins: os-zabbix-agent 1.20[10]
+o plugins: os-zabbix-proxy 1.18[11]
+o plugins: partial rollout of restricting service stop and similar actions to "wheel,wwwonly" (contributed by Greelan)
+o src: tcp: FIN retransmit loop in the TCP BBR stack[12]
+o src: bsnmp: unauthenticated remote denial of service[13]
+o src: linux: memory corruption of set-ID Linux programs[14]
+o src: unix: use-after-free via MSG_PEEK on datagram sockets[15]
+o src: kern: use-after-free when changing limits of another process[16]
+o src: socket: privilege escalation via race on TCP sockets[17]
+o src: ptrace: use-after-free via PT_SC_REMOTE[18]
+o src: proc: use-after-free via process generation counter wraparound[19]
+o src: nd6: provide nd6_ifhlim() and use it for safe chlim member access
+o src: netinet6: check for detached interface in ip6_output()
+o src: route: protect against unattached if_afdata
+o src: cryptodev: zero key material before freeing it
+o src: routing: fix nhop double free in rib_copy_route()
+o src: rtnetlink: use default weight for unset weights in NHA_GROUP
+o src: route/fib_algo: Fix nexthop reference leak on FLM_BATCH
+o src: dummynet: validate object length before fixed-size copies in do_config()
+o src: ipfw: fix off-by-one in the IP_FW_XADD rule count check
+o src: ipfw_nat: fix the buffer length check in IP_FW_NAT44_XGETLOG
+o src: ipfw: print the log, not the config, for "nat <name> show log"
+o src: pf: fix sctp normalisation cleanup
+o ports: brotli 1.2.1
+o ports: ca_root_nss 3.134[20]
+o ports: dnsmasq fix for CVE-2026-93009
+o ports: dnspython 2.9.2[21]
+o ports: dpinger 3.7[22]
+o ports: expat 2.10.0[23]
+o ports: hostwatch 1.0.15
+o ports: kea 3.0.5[24]
+o ports: libucl 0.10.0
+o ports: monit 6.1.0[25]
+o ports: nss 3.133[26]
+o ports: openldap 2.6.16[27]
+o ports: openssl 3.5.10[28]
+o ports: openvpn 2.7.10[29]
+o ports: phalcon 5.23.0[30]
+o ports: phpseclib 3.0.58[31]
+o ports: py-duckdb 2.0.0[32]
+o ports: strongswan 6.2.0[33]
+o ports: suricata 8.0.8[34]
+o ports: unbound 1.26.3[35]
+o ports: vectorscan 5.4.14[36]
+o ports: zstd 1.6.0
+
+
+Stay safe,
+Your OPNsense team
+
+--
+[1] GHSA:GHSA-962w-pxc8-rhr4
+[2] GHSA:GHSA-jc2q-xwmc-r3wh
+[3] PLUGINS:26.7/security/acme-client
+[4] PLUGINS:26.7/www/caddy
+[5] PLUGINS:26.7/dns/ddclient
+[6] PLUGINS:26.7/net/firewall-legacy
+[7] PLUGINS:26.7/net/freeradius
+[8] PLUGINS:26.7/www/squid
+[9] PLUGINS:26.7/net/upnp
+[10] PLUGINS:26.7/net-mgmt/zabbix-agent
+[11] PLUGINS:26.7/net-mgmt/zabbix-proxy
+[12] FREEBSD-EN:26:33.tcp
+[13] FREEBSD-SA:26:98.bsnmp
+[14] FREEBSD-SA:26:99.linux
+[15] FREEBSD-SA:26:100.unix
+[16] FREEBSD-SA:26:101.setrlimit
+[17] FREEBSD-SA:26:102.socket
+[18] FREEBSD-SA:26:103.ptrace
+[19] FREEBSD-SA:26:104.proc
+[20] NSS:3.134
+[21] DNSPYTHON:2.9.2
+[22] DPINGER:3.7
+[23] EXPAT:2.10.0
+[24] KEA:3.0.5
+[25] MONIT:6.1.0
+[26] NSS:3.133
+[27] OPENLDAP:2.6.16
+[28] OPENSSL35:3.5.10
+[29] OPENVPN:2.7.10
+[30] PHALCON:5.23.0
+[31] PHPSECLIB:3.0.58
+[32] DUCKDB:2.0.0
+[33] STRONGSWAN:6.2.0
+[34] https://suricata.io/2026/10/29/suricata-8-0-8-released/
+[35] UNBOUND:1.26.3
+[36] VECTORSCAN:5.4.14
