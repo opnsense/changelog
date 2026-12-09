@@ -32,7 +32,7 @@ o interfaces: remove eval and hash interface names for variable use in ifctl (re
 o interfaces: add prefix to ifctl for blackhole route in 6rd and 6to4
 o interfaces: remove "up" flag from unconditional IPv4 actions
 o interfaces: check every item of a bulk delete (contributed by Stephen Cox)
-o interfaces: ignore a posted clone name (contributed by Stephen Cox)
+o interfaces: ignore a posted wireless clone name (contributed by Stephen Cox)
 o interfaces: recreate a leftover DCO interface before start (contributed by Patrick Monfette)
 o interfaces: preserve previous interface configuration before reset for console address change (contributed by sunfkkc)
 o firewall: cleanse filter field from URL in live log[2]
@@ -87,7 +87,7 @@ o backend: extend template +TARGETS with chmod support
 o backend: repair template unittests
 o backend: safeguard lock files in /tmp a bit further
 o mvc: HostnameField: fix AsList validation
-o ui: update flag-icos library
+o ui: update flag-icons library
 o plugins: os-caddy 2.2.5[4]
 o plugins: os-wol 2.6 now uses hostwatch dump_full for dual-stack online status in widget (contributed by Alan Flambard)
 o src: tcp: FIN retransmit loop in the TCP BBR stack[5]
