@@ -119,6 +119,12 @@ o ports: suricata now sets divert sockets receive buffer size to 512kb
 o ports: syslog-ng 4.13.0[17]
 o ports: zstd 1.6.0
 
+Here are the full patch notes for patch release 1:
+
+o system: fix OTP QR rendering on password manager page
+o interfaces: improve status icon logic for network interfaces (contributed by Konstantinos Spartalis)
+o wireguard: set the interface flag before configuring a recreated device (contributed by Bill Flood)
+o ports: unbound 1.26.3[18]
 
 Stay safe,
 Your OPNsense team
@@ -141,3 +147,4 @@ Your OPNsense team
 [15] PHALCON:5.24.2
 [16] STRONGSWAN:6.2.0
 [17] SYSLOG-NG:4.13.0
+[18] UNBOUND:1.26.3
