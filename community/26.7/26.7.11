@@ -126,6 +126,33 @@ o interfaces: improve status icon logic for network interfaces (contributed by K
 o wireguard: set the interface flag before configuring a recreated device (contributed by Bill Flood)
 o ports: unbound 1.26.3[18]
 
+Here are the full patch notes for patch release 2[19]:
+
+o system: rename rc.subr.d to rc.boot.d to make room for future supervisor changes
+o firewall: flush alias table emptied by a targeted update (contributed by Greelan)
+o firewall: prevent live log TypeError without a field in the URL hash (contributed by Stephen Cox)
+o firmware: removed unsupported -l option in revert from GUI
+o firmware: opnsense-bootstrap: check FreeBSD release compatibility before bootstrapping
+o firmware: opnsense-bootstrap: add in-place upgrade mode for end-of-life installations without crossing FreeBSD ABI boundaries
+o firmware: opnsense-bootstrap: improve bootstrap mode handling and documentation
+o firmware: opnsense-prefetch: propagate signature verification failures
+o firmware: opnsense-revert: preserve package locks unconditionally
+o firmware: opnsense-revert: add support for reverting base and kernel sets
+o firmware: opnsense-update: support independent base and kernel target versions
+o firmware: opnsense-update: add explicit installed and target version queries
+o firmware: opnsense-update: decouple set downloads from the package repository ABI
+o firmware: opnsense-update: fix ABI detection for development versions
+o firmware: opnsense-update: defer signature policy check until set selection
+o firmware: opnsense-update: consistent cleanup of upgrade markers
+o firmware: opnsense-update: add pending packages marker check
+o firmware: opnsense-update: make pending upgrade checks definitive
+o firmware: opnsense-update: suppress implicit base cleanup on upgrades
+o unbound: remove specific search clauses with typos from blocklist search action
+o ui: allow scrolling the compact sidebar on short screens
+o ui: fix tokenizer dropdown reopening on browser focus restoration
+o ports: suricata 8.0.9[20]
+
+
 Stay safe,
 Your OPNsense team
 
@@ -148,3 +175,5 @@ Your OPNsense team
 [16] STRONGSWAN:6.2.0
 [17] SYSLOG-NG:4.13.0
 [18] UNBOUND:1.26.3
+[19] TOOLS:commit/6c0864258a
+[20] https://suricata.io/2026/12/15/suricata-8-0-9-released/
