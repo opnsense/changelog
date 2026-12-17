@@ -152,6 +152,9 @@ o ui: allow scrolling the compact sidebar on short screens
 o ui: fix tokenizer dropdown reopening on browser focus restoration
 o ports: suricata 8.0.9[20]
 
+Here are the full patch notes for patch release 3[21][22]:
+
+o ports: php 8.5.14[23]
 
 Stay safe,
 Your OPNsense team
@@ -177,3 +180,6 @@ Your OPNsense team
 [18] UNBOUND:1.26.3
 [19] TOOLS:commit/6c0864258a
 [20] https://suricata.io/2026/12/15/suricata-8-0-9-released/
+[21] TOOLS:commit/6a543e7687
+[22] TOOLS:commit/4ee76d6b3c
+[23] PHP8:8.5.14
