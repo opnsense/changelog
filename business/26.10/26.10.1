@@ -212,6 +212,16 @@ o ports: unbound 1.26.3[35]
 o ports: vectorscan 5.4.14[36]
 o ports: zstd 1.6.0
 
+Here are the full patch notes for patch release 1:
+
+o system: rename rc.subr.d to rc.boot.d to make room for future supervisor changes
+o system: fix OTP QR rendering on password manager page
+o firewall: prevent live log TypeError without a field in the URL hash (contributed by Stephen Cox)
+o firewall: flush alias table emptied by a targeted update (contributed by Greelan)
+o firmware: removed unsupported -l option in revert from GUI
+o ports: php 8.5.14[37]
+o ports: suricata 8.0.9[38]
+
 
 Stay safe,
 Your OPNsense team
@@ -253,3 +263,5 @@ Your OPNsense team
 [34] https://suricata.io/2026/10/29/suricata-8-0-8-released/
 [35] UNBOUND:1.26.3
 [36] VECTORSCAN:5.4.14
+[37] PHP8:8.5.14
+[38] https://suricata.io/2026/12/15/suricata-8-0-9-released/
