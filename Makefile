@@ -63,6 +63,8 @@ lint-style:
 	@grep -nr 'XXX' ${.CURDIR}/${_DOCSDIR} || true
 	@grep -nr '^ ' ${.CURDIR}/${_DOCSDIR} || true
 	@grep -inr '[a-z0-9]:  .' ${.CURDIR}/${_DOCSDIR} || true
+	@find ${.CURDIR}/${_DOCSDIR} -type f -name '2*' \
+	    -exec perl -0777 -ne 'print "$$ARGV: malformed trailer\n" unless /\n\n\S[^\n]*\n\S[^\n]*(?:\n\n--(?:\n|\z)|\n*\z)/' {} +
 . endfor
 . for DOC in ${DOCS}
 	@head -n1 ${.CURDIR}/${DOC} | grep -v '^@' || true
