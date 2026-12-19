@@ -57,7 +57,7 @@ while (<$doc>) { push @lines, $_; }
 my ($head) = join('', @lines) =~ /\A(.*?\n\n)\S[^\n]*\n\S[^\n]*(?:\n\n--(?:\n|\z)|\n*\z)/s;
 my $trailer = defined $head ? ($head =~ tr/\n/\n/) : -1;
 
-my ($date, $modified, $revision) = ('', '', '');
+my ($date, $modified, $suffix) = ('', '', '');
 my %refs;
 
 # first pass: sanitise input
@@ -65,7 +65,7 @@ for ( @lines ) {
 	# collect publication dates
 	if ( $_ =~ s/^@\s*(?:(\S+):\s*)?(.*)\s*$// ) {
 		if ( defined $1 ) {
-			($revision, $modified) = ($1, $2);
+			($suffix, $modified) = ($1, $2);
 		} else {
 			$date = $2;
 		}
@@ -134,7 +134,7 @@ for (my $i = 0; $i < scalar @ref_sort; $i++) {
 my @vers = split '/', $path;
 
 # print json metadata to standard error
-say STDERR "{\"series\":\"$vers[-2]\",\"version\":\"$vers[-1]\",\"date\":\"$date\",\"modified\":\"$modified\",\"revision\":\"$revision\"}" if $fmt eq 'html';
+say STDERR "{\"series\":\"$vers[-2]\",\"version\":\"$vers[-1]\",\"date\":\"$date\",\"modified\":\"$modified\",\"suffix\":\"$suffix\"}" if $fmt eq 'html';
 
 # initialise tag states for:
 # paragraph
