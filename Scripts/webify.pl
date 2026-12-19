@@ -1,6 +1,6 @@
 #!/usr/bin/env perl
 
-# Copyright (c) 2015-2025 Franco Fichtner <franco@opnsense.org>
+# Copyright (c) 2015-2026 Franco Fichtner <franco@opnsense.org>
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions
@@ -53,6 +53,10 @@ open $doc, "<", $path;
 
 while (<$doc>) { push @lines, $_; }
 
+# locate the trailer before sanitising input
+my ($head) = join('', @lines) =~ /\A(.*?\n\n)\S[^\n]*\n\S[^\n]*(?:\n\n--(?:\n|\z)|\n*\z)/s;
+my $trailer = defined $head ? ($head =~ tr/\n/\n/) : -1;
+
 my $date;
 my %refs;
 
@@ -96,12 +100,12 @@ for my $ref ( keys %refs ) {
 
 	next if not exists $links{$link};
 
-        my $rewrite = $links{$link};
+	my $rewrite = $links{$link};
 
 	if ( defined $rewrite->{regex} ) {
 		$_ = $version;
 		eval $rewrite->{regex};
-	        $version = $_;
+		$version = $_;
 	}
 	$refs{$ref} = $rewrite->{url};
 	if ( $refs{$ref} =~ /%s/ ) {
@@ -141,11 +145,12 @@ my $start = 0;
 push @lines, '';
 
 # second pass: webify all the text!
-for ( @lines ) {
+for my $i ( 0 .. $#lines ) {
+	local $_ = $lines[$i];
+
 	if ( $fmt eq 'text' ) {
 		# remove blocks as we do not render them
-	        $_ =~ s/^#\s//g;
-
+		$_ =~ s/^#\s//g;
 
 		# replace reference links now
 		foreach my $key ( keys %refs ) {
@@ -161,8 +166,8 @@ for ( @lines ) {
 		print STDOUT $_ if $start == 1;
 		next;
 	} elsif ( $fmt eq 'markdown' ) {
-                # only translate bullet points and remove trailing links
-                next if $_ !~ /^o [a-z]/;
+		# only translate bullet points and remove trailing links
+		next if $_ !~ /^o [a-z]/;
 		$_ =~ s/^o /* /g;
 		$_ =~ s/(\[\d+\])+//g;
 
@@ -174,11 +179,11 @@ for ( @lines ) {
 	# transform literal URLs into hyperlinks
 	$_ =~ s/(http[s]?:\/\/\S*)/<a target="_blank" href="$1">$1<\/a>/g;
 
-        # extra break for our signature line
-	$_ = '<br>' . $_ . '<br>' if $_ =~ /(stay safe|may the force|upgrade responsibly|live long|happy holidays).*,$/i;
+	# extra break for our signature line
+	$_ = '<br>' . $_ . '<br>' if $i == $trailer;
 
 	# fixup newline for preformatted block
-        $_ .= "\n" if /^#/;
+	$_ .= "\n" if /^#/;
 
 	# transform references into hyperlinks
 	foreach my $key ( keys %refs ) {
