@@ -57,19 +57,26 @@ while (<$doc>) { push @lines, $_; }
 my ($head) = join('', @lines) =~ /\A(.*?\n\n)\S[^\n]*\n\S[^\n]*(?:\n\n--(?:\n|\z)|\n*\z)/s;
 my $trailer = defined $head ? ($head =~ tr/\n/\n/) : -1;
 
-my $date;
+my ($date, $modified, $revision) = ('', '', '');
 my %refs;
 
 # first pass: sanitise input
 for ( @lines ) {
+	# collect publication dates
+	if ( $_ =~ s/^@\s*(?:(\S+):\s*)?(.*)\s*$// ) {
+		if ( defined $1 ) {
+			($revision, $modified) = ($1, $2);
+		} else {
+			$date = $2;
+		}
+	}
+
 	if ( $fmt eq 'text' ) {
 		# only collect links
 		if ( $_ =~ /^\[(\d*?)\]\s*(.*)\s*$/ ) {
 			say STDERR "reusing link $1 in $path" if exists $refs{$1};
 			$refs{$1} = $2;
 		}
-		# and collect date
-		$date = $1 if $_ =~ s/^@\s*(.*)\s*$//g;
 		next;
 	} elsif ( $fmt eq 'markdown') {
 		# simple processing
@@ -83,8 +90,6 @@ for ( @lines ) {
 		say STDERR "reusing link $1 in $path" if exists $refs{$1};
 		$refs{$1} = $2;
 	}
-	# collect date
-	$date = $1 if $_ =~ s/^@\s*(.*)\s*$//g;
 	# remove comment lines
 	$_ =~ s/^--.*$//g;
 	# remove trailing noise
@@ -129,7 +134,7 @@ for (my $i = 0; $i < scalar @ref_sort; $i++) {
 my @vers = split '/', $path;
 
 # print json metadata to standard error
-say STDERR "{\"series\":\"$vers[-2]\",\"version\":\"$vers[-1]\",\"date\":\"$date\"}" if $fmt eq 'html';
+say STDERR "{\"series\":\"$vers[-2]\",\"version\":\"$vers[-1]\",\"date\":\"$date\",\"modified\":\"$modified\",\"revision\":\"$revision\"}" if $fmt eq 'html';
 
 # initialise tag states for:
 # paragraph

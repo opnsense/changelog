@@ -20,6 +20,10 @@ File name is the release name
 
 "@" line is the date of the announcement: "Month Day, Year"
 
+"@ revision:" line is the date of a subsequent patch or hotfix release
+using the same date format. The last occurrence determines the modified
+date and revision of the release.
+
 Single line skips are ignored, double line skips are paragraphs
 
 "o" is transformed into bullet lists, lines with indent are continued
